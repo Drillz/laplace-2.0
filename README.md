@@ -46,15 +46,21 @@ The server is only needed for serving frontends and for WebRTC signaling.
 
 ## Installation
 
-Build from source
+### Build from source
+
+Prerequisites:
+- Go 1.23 or higher
 
 ```bash
 $ git clone https://github.com/adamyordan/laplace.git
-$ cd laplace && go build -o laplace main.go
+$ cd laplace
+$ go build -o laplace main.go
 $ ./laplace --help
 ```
 
-OR, pull the pre-built docker image
+### Docker
+
+Pull the pre-built docker image
 
 ```bash
 $ docker pull adamyordan/laplace
@@ -65,7 +71,7 @@ $ docker run adamyordan/laplace ./laplace --help
 ## Program Execution
 
 Executing this project basically serves an HTTP server that will host the frontend and the WebSocket implementation.
-Note that you sometimes need to run HTTPs in order for browser to connect to websocket.
+Note that you sometimes need to run HTTPS in order for browser to connect to websocket.
 
 ```bash
 $ ./laplace --help
@@ -90,6 +96,21 @@ $ ./laplace
 You can then open https://localhost:443/ to view Laplace page.
 You may need to add certificate exceptions. In Chrome, you can type `thisisunsafe`.
 
+### Running on a different port
+
+If you want to run the server on a different port, for example 8443:
+
+```bash
+$ ./laplace -addr 0.0.0.0:8443
+```
+
+### Running Tests
+
+To run the unit tests for the core package:
+
+```bash
+$ go test ./core/...
+```
 
 
 ## Contributing
